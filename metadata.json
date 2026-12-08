@@ -1,0 +1,6 @@
+{
+  "name": "BUU|CWIE CertVerify",
+  "description": "ระบบบริหารจัดการสหกิจศึกษาและตรวจสอบเกียรติบัตร (MOOC & CAT) คณะวิทยาการสารสนเทศ มหาวิทยาลัยบูรพา",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

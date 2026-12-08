@@ -1,0 +1,1359 @@
+<!DOCTYPE html><html lang="th"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BUU|CWIE — ระบบตรวจสอบเกียรติบัตรและเทียบโอนชั่วโมง (MOOC &amp; CAT)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5a740e82700c4bf7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-header': '#0F2D59',
+        'on-navy-header': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE1FF',
+        'light-on-primary-container': '#001551',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EFEFFF',
+        'light-on-secondary-container': '#1D2C63',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#390C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5F7FB',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E8ECF4',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans Thai"', 'sans-serif'],
+        'headline': ['"Noto Sans Thai"', 'sans-serif'],
+        'title': ['"Noto Sans Thai"', 'sans-serif'],
+        'body': ['"Sarabun"', 'sans-serif'],
+        'label': ['"Noto Sans Thai"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&amp;family=Sarabun:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div id="app-root" class="min-h-screen flex flex-col">
+
+    <!-- Top Institutional Header (BUU|CWIE style) -->
+    <header class="bg-navy-header text-on-navy-header sticky top-0 z-30 border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-4 min-w-0">
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="font-headline text-title-lg tracking-tight text-on-navy-header" data-design-text-token="title-lg">BUU|CWIE</span>
+          </div>
+          <span class="hidden md:inline-block h-5 w-px bg-light-outline opacity-40" aria-hidden="true"></span>
+          <p class="hidden md:block font-body text-body-md text-light-inverse-on-surface truncate" data-design-text-token="body-md">
+            ระบบบริหารจัดการสหกิจศึกษาและตรวจสอบเกียรติบัตร (MOOC &amp; CAT)
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md tabular-nums" data-design-text-token="label-md">
+            ปีการศึกษาปัจจุบัน 2569
+          </span>
+          <span class="hidden lg:inline-flex items-center px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-md" data-design-text-token="label-md">
+            คณะวิทยาการสารสนเทศ
+          </span>
+          <div class="flex items-center gap-2 pl-2 border-l border-light-outline">
+            <div id="header-avatar" class="w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-md">
+              ปป
+            </div>
+            <div class="hidden sm:flex flex-col">
+              <span id="header-user-name" class="font-label text-label-md text-on-navy-header leading-tight" data-design-text-token="label-md">นาย ปภังกร ปิจจวงค์</span>
+              <span id="header-user-role" class="font-label text-label-sm text-light-inverse-primary leading-tight" data-design-text-token="label-sm">นิสิต (Student)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Role Simulator Bar -->
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Clean Page Header -->
+      <div class="flex items-center justify-between gap-4 pt-1">
+        <div class="flex flex-col gap-0.5 min-w-0">
+          <h1 id="role-title" class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+            นิสิต — ยื่นเกียรติบัตรและติดตามชั่วโมงสะสม
+          </h1>
+          <p id="role-subtitle" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            รหัสนิสิต 67160072 • สาขาวิชาวิทยาการคอมพิวเตอร์
+          </p>
+        </div>
+        <span id="role-icon" class="hidden" aria-hidden="true">school</span>
+      </div>
+
+      <!-- Sub-tabs Navigation -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div id="sub-tabs" role="tablist" aria-label="เมนูย่อยตามบทบาท" class="inline-flex flex-wrap items-center gap-1.5 bg-light-surface border border-light-outline-variant p-1.5 rounded-full">
+          <!-- Populated by JS -->
+        </div>
+        <div id="quick-action-slot" class="flex items-center gap-2">
+          <!-- Contextual primary action -->
+        </div>
+      </div>
+
+      <!-- Dynamic View Container -->
+      <div id="view-container" class="flex flex-col gap-gutter-lg">
+        <!-- Populated by JS based on active role & sub-tab -->
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light-surface border-t border-light-outline-variant mt-auto">
+      <div class="max-w-7xl mx-auto px-page-margin py-4 flex flex-wrap items-center justify-between gap-2 text-light-on-surface-variant font-body text-body-md">
+        <span data-design-text-token="body-md">คณะวิทยาการสารสนเทศ มหาวิทยาลัยบูรพา • ระบบต้นแบบการตรวจสอบเกียรติบัตร (BUU|CWIE CertVerify)</span>
+        <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">รองรับ PDPA &amp; Human-in-the-loop Verification</span>
+      </div>
+    </footer>
+
+    <!-- Toast Feedback -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 hidden">
+      <div class="bg-light-inverse-surface text-light-inverse-on-surface px-4 py-3 rounded-md flex items-center gap-3 border border-light-outline">
+        <span class="material-symbols-outlined text-light-inverse-primary" aria-hidden="true">check_circle</span>
+        <span id="toast-message" class="font-label text-label-lg" data-design-text-token="label-lg">บันทึกข้อมูลเรียบร้อยแล้ว</span>
+      </div>
+    </div>
+
+    <!-- Modal Container (PDPA / Inspection / Appeal) -->
+    <div id="modal-backdrop" class="fixed inset-0 z-40 bg-light-scrim bg-opacity-50 hidden items-center justify-center p-4">
+      <div id="modal-panel" class="bg-light-surface border border-light-outline-variant rounded-lg max-w-2xl w-full p-6 flex flex-col gap-4 max-h-[90vh] overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="flex items-center justify-between gap-4 pb-3 border-b border-light-surface-container">
+          <h2 id="modal-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">รายละเอียด</h2>
+          <button type="button" onclick="closeModal()" aria-label="ปิดหน้าต่าง" class="w-9 h-9 rounded bg-light-surface border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div id="modal-body" class="flex flex-col gap-4"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // --- Domain Data ---
+    const ROLES = [
+      {
+        id: 'student',
+        label: 'นิสิต (Student)',
+        shortLabel: 'นิสิต',
+        icon: 'school',
+        initials: 'ปป',
+        userName: 'นาย ปภังกร ปิจจวงค์',
+        roleBadge: 'นิสิต • รหัส 67160072',
+        title: 'นิสิต — ยื่นเกียรติบัตรและติดตามชั่วโมงสะสม',
+        subtitle: 'รหัสนิสิต 67160072 • สาขาวิชาวิทยาการคอมพิวเตอร์ (เพดานวิชาการออนไลน์ ≤ 6 ชม.)',
+        tabs: [
+          { id: 'overview', label: 'ภาพรวมชั่วโมงสะสม', icon: 'dashboard' },
+          { id: 'submit', label: 'อัปโหลดเกียรติบัตร & OCR', icon: 'upload_file' },
+          { id: 'history', label: 'ติดตามสถานะ & แก้ไข', icon: 'history' }
+        ]
+      },
+      {
+        id: 'officer',
+        label: 'เจ้าหน้าที่ตรวจเอกสาร (Officer)',
+        shortLabel: 'เจ้าหน้าที่สหกิจ',
+        icon: 'fact_check',
+        initials: 'พน',
+        userName: 'น.ส. พิมพ์ชนก (พี่นัท)',
+        roleBadge: 'เจ้าหน้าที่สหกิจศึกษาและตรวจเอกสาร',
+        title: 'เจ้าหน้าที่สหกิจศึกษา — ตรวจความแท้เกียรติบัตรและจัดการเกณฑ์',
+        subtitle: 'ตรวจสอบผล Pre-check (QR/OCR), ตัดสินผล, ตั้งค่าเกณฑ์ชั่วโมง และส่งออก REG/CAT',
+        tabs: [
+          { id: 'queue', label: 'คิวตรวจเกียรติบัตร & OCR', icon: 'inbox' },
+          { id: 'criteria', label: 'เกณฑ์ชั่วโมง & ตาราง Mapping', icon: 'tune' },
+          { id: 'export', label: 'นำเข้า REG / ส่งออกผล', icon: 'download' }
+        ]
+      },
+      {
+        id: 'reviewer',
+        label: 'อาจารย์ผู้ประสานงาน / กรรมการ (Reviewer)',
+        shortLabel: 'อาจารย์/กรรมการ',
+        icon: 'grading',
+        initials: 'กพ',
+        userName: 'ผศ.ดร. กิตติพงษ์',
+        roleBadge: 'อาจารย์ผู้ประสานงานหลักสูตร CS',
+        title: 'อาจารย์ผู้ประสานงานหลักสูตร / คณะกรรมการเทียบโอน',
+        subtitle: 'พิจารณาคอร์สนอกตารางมาตรฐาน, เทียบโอนหน่วยกิต CAT และติดตามกลุ่มเสี่ยง',
+        tabs: [
+          { id: 'mapping', label: 'คอร์สนอกมาตรฐาน & CAT', icon: 'rule' },
+          { id: 'appeals', label: 'คำร้องขอทบทวนหลังปิดรอบ', icon: 'gavel' },
+          { id: 'progress', label: 'ติดตามนิสิต & กลุ่มเสี่ยง', icon: 'monitoring' }
+        ]
+      },
+      {
+        id: 'executive',
+        label: 'ผู้บริหาร / คณบดี (Executive)',
+        shortLabel: 'ผู้บริหาร/คณบดี',
+        icon: 'analytics',
+        initials: 'สร',
+        userName: 'รศ.ดร. สุรชัย',
+        roleBadge: 'คณบดีคณะวิทยาการสารสนเทศ',
+        title: 'ผู้บริหารหลักสูตร / คณะ — แดชบอร์ดภาพรวมและลงนามรับรองผล',
+        subtitle: 'ติดตามสัดส่วนนิสิตครบเกณฑ์แยกตามสาขา และอนุมัติรับรองผลขั้นสุดท้าย',
+        tabs: [
+          { id: 'dashboard', label: 'แดชบอร์ดสถิติภาพรวม', icon: 'bar_chart' },
+          { id: 'signoff', label: 'อนุมัติรับรองผลขั้นสุดท้าย', icon: 'verified' }
+        ]
+      },
+      {
+        id: 'admin',
+        label: 'ผู้ดูแลระบบส่วนกลาง (Admin)',
+        shortLabel: 'ผู้ดูแลระบบ',
+        icon: 'admin_panel_settings',
+        initials: 'ธก',
+        userName: 'นาย ธนากร',
+        roleBadge: 'ผู้ดูแลระบบส่วนกลาง (System Admin)',
+        title: 'ผู้ดูแลระบบส่วนกลาง — RBAC, Trusted Issuers และ Audit Log',
+        subtitle: 'จัดการสิทธิ์ผู้ใช้หลายบทบาท, รายชื่อผู้ให้บริการที่รับรอง และประวัติการเข้าถึงข้อมูล',
+        tabs: [
+          { id: 'rbac', label: 'ข้อมูลพื้นฐาน & RBAC', icon: 'manage_accounts' },
+          { id: 'issuers', label: 'Trusted Issuer & OCR Rules', icon: 'verified_user' },
+          { id: 'audit', label: 'Audit Log & PDPA', icon: 'policy' }
+        ]
+      }
+    ];
+
+    let state = {
+      activeRole: 'student',
+      activeTab: 'overview',
+      pdpaAccepted: true,
+      ocrScanned: false,
+      selectedCertId: 'CERT-2569-0142',
+      finalSignedOff: false,
+      submissions: [
+        {
+          id: 'CERT-2569-0142',
+          studentId: '67160072',
+          studentName: 'นาย ปภังกร ปิจจวงค์',
+          major: 'CS',
+          course: 'การสื่อสารและทำงานร่วมกันในองค์กรดิจิทัล',
+          issuer: 'BUU MOOC',
+          category: 'เตรียมความพร้อม (ออนไลน์)',
+          type: 'สหกิจศึกษา',
+          hours: 6,
+          date: '5 ธ.ค. 2569',
+          qrStatus: 'QR Valid',
+          flag: null,
+          status: 'รอตรวจ',
+          verifyUrl: 'https://mooc.buu.ac.th/verify/BUU-69-88412',
+          reason: ''
+        },
+        {
+          id: 'CERT-2569-0138',
+          studentId: '67160072',
+          studentName: 'นาย ปภังกร ปิจจวงค์',
+          major: 'CS',
+          course: 'Python for Data Science & AI Essentials',
+          issuer: 'Thai MOOC',
+          category: 'วิชาการ (ออนไลน์)',
+          type: 'สหกิจศึกษา',
+          hours: 6,
+          date: '1 ธ.ค. 2569',
+          qrStatus: 'QR Valid',
+          flag: null,
+          status: 'อนุมัติแล้ว',
+          verifyUrl: 'https://thaimooc.org/verify/TM-99210',
+          reason: ''
+        },
+        {
+          id: 'CERT-2569-0129',
+          studentId: '67160072',
+          studentName: 'นาย ปภังกร ปิจจวงค์',
+          major: 'CS',
+          course: 'Cloud Architecture Fundamentals',
+          issuer: 'Coursera',
+          category: 'เทียบโอนรายวิชา (CAT)',
+          type: 'เทียบโอน CAT',
+          hours: 15,
+          date: '26 พ.ย. 2569',
+          qrStatus: 'QR Valid',
+          flag: 'นอกตารางมาตรฐาน',
+          status: 'รอพิจารณาหลักสูตร',
+          verifyUrl: 'https://coursera.org/verify/CR-44109',
+          reason: 'ส่งต่ออาจารย์ผู้ประสานงานตรวจ Syllabus'
+        },
+        {
+          id: 'CERT-2569-0115',
+          studentId: '67160072',
+          studentName: 'นาย ปภังกร ปิจจวงค์',
+          major: 'CS',
+          course: 'Basic UX/UI Design Thinking',
+          issuer: 'Thai MOOC',
+          category: 'เตรียมความพร้อม (ออนไลน์)',
+          type: 'สหกิจศึกษา',
+          hours: 6,
+          date: '18 พ.ย. 2569',
+          qrStatus: 'ไม่มี QR',
+          flag: 'Flag: ไม่พบ QR Code',
+          status: 'ตีกลับแก้ไข',
+          verifyUrl: '',
+          reason: 'เอกสารไม่มี QR Code กรุณาแนบภาพหน้าจอระบบหรือ Verify URL เพิ่มเติม'
+        },
+        {
+          id: 'CERT-2569-0145',
+          studentId: '67160108',
+          studentName: 'น.ส. กัญญารัตน์ ศรีสุข',
+          major: 'ITDI',
+          course: 'Cybersecurity Awareness for Enterprise',
+          issuer: 'BUU MOOC',
+          category: 'วิชาการ (ออนไลน์)',
+          type: 'สหกิจศึกษา',
+          hours: 6,
+          date: '7 ธ.ค. 2569',
+          qrStatus: 'QR Expired',
+          flag: 'Flag: ชื่อผู้เรียนไม่ตรง (Kanyarat S.)',
+          status: 'รอตรวจ',
+          verifyUrl: 'https://mooc.buu.ac.th/verify/BUU-69-77102',
+          reason: ''
+        }
+      ]
+    };
+
+    // --- Helpers ---
+    function showToast(msg) {
+      const el = document.getElementById('toast-container');
+      document.getElementById('toast-message').textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function openModal(title, htmlContent) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = htmlContent;
+      const backdrop = document.getElementById('modal-backdrop');
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    }
+
+    function closeModal() {
+      const backdrop = document.getElementById('modal-backdrop');
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    }
+
+    function statusBadge(status) {
+      if (status === 'อนุมัติแล้ว') {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md"><span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span><span>${status}</span></span>`;
+      }
+      if (status === 'ตีกลับแก้ไข') {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md" data-design-text-token="label-md"><span class="material-symbols-outlined text-label-md" aria-hidden="true">error</span><span>${status}</span></span>`;
+      }
+      if (status === 'รอพิจารณาหลักสูตร') {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md" data-design-text-token="label-md"><span class="material-symbols-outlined text-label-md" aria-hidden="true">forward_to_inbox</span><span>${status}</span></span>`;
+      }
+      return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-md" data-design-text-token="label-md"><span class="material-symbols-outlined text-label-md" aria-hidden="true">schedule</span><span>${status}</span></span>`;
+    }
+
+    function switchRole(roleId) {
+      const role = ROLES.find(r => r.id === roleId);
+      if (!role) return;
+      state.activeRole = roleId;
+      state.activeTab = role.tabs[0].id;
+      renderAll();
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      renderAll();
+    }
+
+    // --- Renderers ---
+    function renderRoleSwitcher() {
+      const container = document.getElementById('role-switcher');
+      if (!container) return;
+      container.innerHTML = ROLES.map(role => {
+        const active = role.id === state.activeRole;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${active}"
+            onclick="switchRole('${role.id}')"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-label text-label-md transition-colors duration-state-change ${
+              active
+                ? 'bg-light-primary text-light-on-primary'
+                : 'bg-light-surface-container text-light-on-surface-variant hover:bg-light-surface-container-high'
+            }"
+          >
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">${role.icon}</span>
+            <span data-design-text-token="label-md">${role.shortLabel}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderHeaderAndBanner() {
+      const role = ROLES.find(r => r.id === state.activeRole);
+      document.getElementById('header-avatar').textContent = role.initials;
+      document.getElementById('header-user-name').textContent = role.userName;
+      document.getElementById('header-user-role').textContent = role.roleBadge;
+      document.getElementById('role-icon').textContent = role.icon;
+      document.getElementById('role-title').textContent = role.title;
+      document.getElementById('role-subtitle').textContent = role.subtitle;
+
+      const tabsEl = document.getElementById('sub-tabs');
+      tabsEl.innerHTML = role.tabs.map(tab => {
+        const active = tab.id === state.activeTab;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${active}"
+            onclick="switchTab('${tab.id}')"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full font-label text-label-lg transition-colors duration-state-change ${
+              active
+                ? 'bg-light-primary-container text-light-on-primary-container'
+                : 'text-light-on-surface-variant hover:bg-light-surface-container'
+            }"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">${tab.icon}</span>
+            <span data-design-text-token="label-lg">${tab.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      const actionSlot = document.getElementById('quick-action-slot');
+      if (state.activeRole === 'student') {
+        actionSlot.innerHTML = `
+          <button type="button" onclick="switchTab('submit')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-lg">อัปโหลดเกียรติบัตรใหม่</span>
+          </button>
+        `;
+      } else if (state.activeRole === 'officer') {
+        actionSlot.innerHTML = `
+          <button type="button" onclick="switchTab('export')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg">ส่งออกข้อมูล REG / CAT</span>
+          </button>
+        `;
+      } else if (state.activeRole === 'executive') {
+        actionSlot.innerHTML = `
+          <button type="button" onclick="switchTab('signoff')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified</span>
+            <span data-design-text-token="label-lg">ไปหน้าลงนามรับรองผล</span>
+          </button>
+        `;
+      } else {
+        actionSlot.innerHTML = '';
+      }
+    }
+
+    function renderView() {
+      const container = document.getElementById('view-container');
+      const key = `${state.activeRole}:${state.activeTab}`;
+
+      if (key === 'student:overview') container.innerHTML = renderStudentOverview();
+      else if (key === 'student:submit') container.innerHTML = renderStudentSubmit();
+      else if (key === 'student:history') container.innerHTML = renderStudentHistory();
+      else if (key === 'officer:queue') container.innerHTML = renderOfficerQueue();
+      else if (key === 'officer:criteria') container.innerHTML = renderOfficerCriteria();
+      else if (key === 'officer:export') container.innerHTML = renderOfficerExport();
+      else if (key === 'reviewer:mapping') container.innerHTML = renderReviewerMapping();
+      else if (key === 'reviewer:appeals') container.innerHTML = renderReviewerAppeals();
+      else if (key === 'reviewer:progress') container.innerHTML = renderReviewerProgress();
+      else if (key === 'executive:dashboard') container.innerHTML = renderExecutiveDashboard();
+      else if (key === 'executive:signoff') container.innerHTML = renderExecutiveSignoff();
+      else if (key === 'admin:rbac') container.innerHTML = renderAdminRbac();
+      else if (key === 'admin:issuers') container.innerHTML = renderAdminIssuers();
+      else if (key === 'admin:audit') container.innerHTML = renderAdminAudit();
+    }
+
+    // --- STUDENT VIEWS ---
+    function renderStudentOverview() {
+      const myCerts = state.submissions.filter(s => s.studentId === '67160072');
+      return `
+        <!-- Hour Accumulation Summary Grid -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col justify-between gap-4 h-full">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">ชั่วโมงเตรียมความพร้อม</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">เกณฑ์ ≥ 30 ชม. (ออนไลน์ ≤ 15 ชม.)</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md tabular-nums" data-design-text-token="label-md">24 / 30 ชม.</span>
+            </div>
+            <div class="flex flex-col gap-2">
+              <div class="w-full bg-light-surface-container rounded-full h-2.5 overflow-hidden">
+                <div class="bg-light-primary h-2.5 rounded-full" style="width: 80%"></div>
+              </div>
+              <div class="flex items-center justify-between font-label text-label-md text-light-on-surface-variant tabular-nums">
+                <span>ออนไลน์ 12/15 ชม. • ออนไซต์ 12 ชม.</span>
+                <span class="text-warning">ขาดอีก 6 ชม.</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col justify-between gap-4 h-full">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">ชั่วโมงวิชาการ (สาขา CS)</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">เกณฑ์ ≥ 12 ชม. (เพดานออนไลน์ CS ≤ 6 ชม.)</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md tabular-nums" data-design-text-token="label-md">9 / 12 ชม.</span>
+            </div>
+            <div class="flex flex-col gap-2">
+              <div class="w-full bg-light-surface-container rounded-full h-2.5 overflow-hidden">
+                <div class="bg-light-primary h-2.5 rounded-full" style="width: 75%"></div>
+              </div>
+              <div class="flex items-center justify-between font-label text-label-md text-light-on-surface-variant tabular-nums">
+                <span>ออนไลน์ 6/6 ชม. • ออนไซต์ 3 ชม.</span>
+                <span class="text-light-error">เต็มเพดานออนไลน์</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col justify-between gap-4 h-full">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">เทียบโอนหน่วยกิต (CAT)</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Credit Bank • เทียบโอนรายวิชาหลักสูตร</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md tabular-nums" data-design-text-token="label-md">1 รายวิชา</span>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-light-surface-container font-body text-body-md text-light-on-surface-variant">
+              <span>รอคณะกรรมการเทียบโอนพิจารณา 1 คำขอ</span>
+              <button type="button" onclick="switchTab('history')" class="font-label text-label-md text-light-primary hover:underline">ดูรายละเอียด</button>
+            </div>
+          </article>
+        </section>
+
+        <!-- Recent Submissions -->
+        <section class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden">
+          <div class="px-6 py-4 border-b border-light-outline-variant flex items-center justify-between gap-4">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">รายการเกียรติบัตรที่ยื่นล่าสุด</h2>
+            <button type="button" onclick="switchTab('history')" class="font-label text-label-lg text-light-primary hover:underline">ดูทั้งหมด (${myCerts.length})</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">เลขที่คำขอ</th>
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">รายวิชา / แหล่งออก</th>
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">หมวด / ประเภท</th>
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">ชั่วโมง</th>
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">สถานะ</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-surface-container">
+                ${myCerts.map(item => `
+                  <tr class="hover:bg-light-surface-container-low">
+                    <td class="px-4 py-3.5 font-mono text-mono-md text-light-on-surface tabular-nums">${item.id}</td>
+                    <td class="px-4 py-3.5">
+                      <p class="font-body text-body-md text-light-on-surface font-medium">${item.course}</p>
+                      <p class="font-label text-label-sm text-light-on-surface-variant">${item.issuer} • ยื่นเมื่อ ${item.date}</p>
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant">${item.category}</td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface tabular-nums">${item.hours} ชม.</td>
+                    <td class="px-4 py-3.5">${statusBadge(item.status)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderStudentSubmit() {
+      return `
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <!-- Left: Upload & Verify URL -->
+          <article class="lg:col-span-6 bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col gap-5">
+            <div>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">1. อัปโหลดเกียรติบัตรหรือระบุ Verify URL</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant mt-1" data-design-text-token="body-md">
+                รองรับ PDF, JPG, PNG (≤ 5 MB) • ระบบตรวจไฟล์ซ้ำ (BR-01) และอ่าน QR/OCR อัตโนมัติ
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <label class="font-label text-label-md text-light-on-surface" for="submit-type">ประเภทการยื่นคำขอ</label>
+              <select id="submit-type" class="rounded border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface">
+                <option value="สหกิจศึกษา">รับรองชั่วโมงสหกิจศึกษา (เตรียมความพร้อม / วิชาการ)</option>
+                <option value="เทียบโอน CAT">ขอเทียบโอนหน่วยกิต (CAT / Credit Bank)</option>
+              </select>
+            </div>
+
+            <div class="border-2 border-dashed border-light-outline-variant rounded-md p-6 bg-light-surface-container-low flex flex-col items-center text-center gap-3">
+              <span class="material-symbols-outlined text-display-md text-light-primary" aria-hidden="true">cloud_upload</span>
+              <div>
+                <p class="font-label text-label-lg text-light-on-surface">เลือกไฟล์ Certificate หรือลากมาวางที่นี่</p>
+                <p class="font-body text-body-md text-light-on-surface-variant">ตัวอย่าง: buu_mooc_prompt_engineering_67160072.pdf (1.4 MB)</p>
+              </div>
+              <button type="button" onclick="triggerOcrSimulation()" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">document_scanner</span>
+                <span>จำลองอัปโหลด &amp; สแกน OCR อัตโนมัติ</span>
+              </button>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <label class="font-label text-label-md text-light-on-surface" for="verify-url-input">หรือระบุ Verify URL จากผู้ให้บริการ</label>
+              <input id="verify-url-input" type="url" value="https://mooc.buu.ac.th/verify/BUU-69-90451" class="rounded border-light-outline-variant bg-light-surface font-mono text-mono-md text-light-on-surface" />
+            </div>
+          </article>
+
+          <!-- Right: OCR Extracted & Authenticity Check -->
+          <article class="lg:col-span-6 bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col gap-5">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">2. ผลตรวจความแท้ &amp; ข้อมูลจาก OCR</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-1" data-design-text-token="body-md">
+                  ตรวจสอบความถูกต้องของข้อมูลก่อนยืนยันส่งเข้าคิวตรวจ
+                </p>
+              </div>
+              ${state.ocrScanned
+                ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md"><span class="material-symbols-outlined text-label-md" aria-hidden="true">verified</span><span>QR Valid • ไม่ซ้ำ</span></span>`
+                : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-md"><span>รอสแกนเอกสาร</span></span>`
+              }
+            </div>
+
+            ${state.ocrScanned ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1">
+                  <label class="font-label text-label-md text-light-on-surface-variant">ชื่อผู้เรียน (OCR)</label>
+                  <input id="ocr-name" type="text" value="นาย ปภังกร ปิจจวงค์" class="rounded border-light-outline-variant font-body text-body-md text-light-on-surface" />
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label class="font-label text-label-md text-light-on-surface-variant">ผู้ให้บริการ (Trusted Issuer)</label>
+                  <input id="ocr-issuer" type="text" value="BUU MOOC" class="rounded border-light-outline-variant font-body text-body-md text-light-on-surface" />
+                </div>
+                <div class="sm:col-span-2 flex flex-col gap-1">
+                  <label class="font-label text-label-md text-light-on-surface-variant">ชื่อรายวิชา / คอร์ส</label>
+                  <input id="ocr-course" type="text" value="Prompt Engineering & Generative AI for Workplace" class="rounded border-light-outline-variant font-body text-body-md text-light-on-surface" />
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label class="font-label text-label-md text-light-on-surface-variant">จำนวนชั่วโมง</label>
+                  <input id="ocr-hours" type="number" value="6" class="rounded border-light-outline-variant font-body text-body-md text-light-on-surface tabular-nums" />
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label class="font-label text-label-md text-light-on-surface-variant">เลขที่เอกสาร / QR Code</label>
+                  <input type="text" value="BUU-69-90451" readonly class="rounded border-light-outline-variant bg-light-surface-container-low font-mono text-mono-md text-light-on-surface" />
+                </div>
+              </div>
+              <div class="p-3 rounded bg-success-container text-on-success-container font-body text-body-md flex items-center gap-2">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                <span>ชื่อผู้เรียนตรงกับ BUU SSO • ไม่พบประวัติการยื่นซ้ำ • พบในตาราง Mapping มาตรฐาน (เตรียมความพร้อม)</span>
+              </div>
+              <div class="flex justify-end gap-3 pt-2 border-t border-light-surface-container">
+                <button type="button" onclick="submitNewCert()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                  <span>ยืนยันยื่นเกียรติบัตร</span>
+                </button>
+              </div>
+            ` : `
+              <div class="flex-1 min-h-48 flex flex-col items-center justify-center text-center p-6 bg-light-surface-container-low rounded border border-light-outline-variant gap-2">
+                <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant" aria-hidden="true">qr_code_2</span>
+                <p class="font-body text-body-md text-light-on-surface-variant">กดปุ่ม "จำลองอัปโหลด &amp; สแกน OCR อัตโนมัติ" ด้านซ้าย เพื่อดูผลอ่านข้อมูลและตรวจ QR Code</p>
+              </div>
+            `}
+          </article>
+        </section>
+      `;
+    }
+
+    function renderStudentHistory() {
+      const myCerts = state.submissions.filter(s => s.studentId === '67160072');
+      return `
+        <section class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden">
+          <div class="px-6 py-4 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="font-title text-title-md text-light-on-surface">ประวัติการยื่นเกียรติบัตรและคำร้อง (UC-06, UC-08)</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">หากเอกสารถูกตีกลับ สามารถอัปโหลดหลักฐานใหม่ในคำขอเดิม หรือยื่นขอทบทวนผลได้</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">เลขที่คำขอ</th>
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">รายวิชา / ผู้ออก</th>
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">ชั่วโมง</th>
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">สถานะ / เหตุผล</th>
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant text-right">การดำเนินการ</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-surface-container">
+                ${myCerts.map(item => `
+                  <tr class="hover:bg-light-surface-container-low">
+                    <td class="px-4 py-4 font-mono text-mono-md text-light-on-surface tabular-nums">${item.id}</td>
+                    <td class="px-4 py-4">
+                      <p class="font-body text-body-md text-light-on-surface font-medium">${item.course}</p>
+                      <p class="font-label text-label-sm text-light-on-surface-variant">${item.issuer} • ${item.category}</p>
+                    </td>
+                    <td class="px-4 py-4 font-body text-body-md tabular-nums">${item.hours} ชม.</td>
+                    <td class="px-4 py-4">
+                      <div class="flex flex-col gap-1">
+                        <div>${statusBadge(item.status)}</div>
+                        ${item.reason ? `<span class="font-body text-body-md text-light-on-surface-variant">${item.reason}</span>` : ''}
+                      </div>
+                    </td>
+                    <td class="px-4 py-4 text-right">
+                      ${item.status === 'ตีกลับแก้ไข'
+                        ? `<button type="button" onclick="resubmitCert('${item.id}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md">แก้ไขส่งใหม่</button>`
+                        : `<button type="button" onclick="openAppealModal('${item.id}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface hover:bg-light-surface-container font-label text-label-md text-light-on-surface">ยื่นขอทบทวน</button>`
+                      }
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    // --- OFFICER VIEWS ---
+    function renderOfficerQueue() {
+      const selected = state.submissions.find(s => s.id === state.selectedCertId) || state.submissions[0];
+      return `
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <!-- Left: Verification Queue -->
+          <article class="lg:col-span-7 bg-light-surface border border-light-outline-variant rounded-md overflow-hidden">
+            <div class="px-5 py-4 border-b border-light-outline-variant flex items-center justify-between gap-3">
+              <h2 class="font-title text-title-md text-light-on-surface">คิวตรวจสอบเกียรติบัตร (Pre-check + OCR)</h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-md tabular-nums">
+                รอตรวจ ${state.submissions.filter(s => s.status === 'รอตรวจ').length} รายการ
+              </span>
+            </div>
+            <div class="divide-y divide-light-surface-container">
+              ${state.submissions.map(item => {
+                const isSel = item.id === selected.id;
+                return `
+                  <button type="button" onclick="selectCertForReview('${item.id}')" class="w-full text-left px-5 py-4 flex items-start justify-between gap-4 transition-colors duration-state-change ${isSel ? 'bg-light-primary-container' : 'hover:bg-light-surface-container-low'}">
+                    <div class="flex flex-col gap-1 min-w-0">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-mono text-mono-md text-light-on-surface tabular-nums">${item.id}</span>
+                        <span class="font-label text-label-md text-light-on-surface-variant">${item.studentId} ${item.studentName} (${item.major})</span>
+                      </div>
+                      <p class="font-body text-body-md text-light-on-surface font-medium truncate">${item.course}</p>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-label text-label-sm text-light-on-surface-variant">${item.issuer} • ${item.hours} ชม.</span>
+                        ${item.flag ? `<span class="px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">${item.flag}</span>` : `<span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">${item.qrStatus}</span>`}
+                      </div>
+                    </div>
+                    <div class="shrink-0">${statusBadge(item.status)}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </article>
+
+          <!-- Right: Split Inspection & 3 Decision Actions -->
+          <article class="lg:col-span-5 bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <div class="flex items-start justify-between gap-2 pb-3 border-b border-light-surface-container">
+              <div>
+                <h2 class="font-title text-title-md text-light-on-surface">ตรวจทานเอกสาร: ${selected.id}</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">${selected.studentId} ${selected.studentName}</p>
+              </div>
+              ${statusBadge(selected.status)}
+            </div>
+
+            <!-- Simulated Certificate Preview -->
+            <div class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface-variant">ผลการตรวจความแท้ (External Verify)</span>
+                <span class="font-label text-label-md ${selected.qrStatus === 'QR Valid' ? 'text-success' : 'text-light-error'}">${selected.qrStatus}</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface"><strong>รายวิชา (OCR):</strong> ${selected.course}</p>
+              <p class="font-body text-body-md text-light-on-surface"><strong>ผู้ออก:</strong> ${selected.issuer} • <strong>จำนวน:</strong> ${selected.hours} ชม.</p>
+              <p class="font-mono text-mono-md text-light-primary truncate">${selected.verifyUrl || 'ไม่พบ Verify URL (แนบหลักฐานเสริม)'}</p>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <label class="font-label text-label-md text-light-on-surface" for="officer-reason">หมายเหตุ / เหตุผลการพิจารณา (บังคับเมื่อตีกลับ)</label>
+              <textarea id="officer-reason" rows="2" placeholder="ระบุเหตุผลมาตรฐาน เช่น ชื่อผู้เรียนไม่ตรงกับฐานข้อมูล หรือคอร์สนอกตารางมาตรฐาน..." class="rounded border-light-outline-variant font-body text-body-md text-light-on-surface"></textarea>
+            </div>
+
+            <div class="flex flex-col gap-2 pt-2 border-t border-light-surface-container">
+              <button type="button" onclick="officerDecision('${selected.id}', 'อนุมัติแล้ว')" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-success text-on-success font-label text-label-lg hover:opacity-90">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                <span>อนุมัติ (ตามตารางมาตรฐาน)</span>
+              </button>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="officerDecision('${selected.id}', 'ตีกลับแก้ไข')" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded bg-light-error text-light-on-error font-label text-label-md hover:opacity-90">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">assignment_return</span>
+                  <span>ตีกลับพร้อมเหตุผล</span>
+                </button>
+                <button type="button" onclick="officerDecision('${selected.id}', 'รอพิจารณาหลักสูตร')" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-90">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">forward_to_inbox</span>
+                  <span>ส่งต่ออาจารย์ฯ</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </section>
+      `;
+    }
+
+    function renderOfficerCriteria() {
+      return `
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+          <article class="bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <h2 class="font-title text-title-md text-light-on-surface">กำหนดโครงสร้างรอบและเกณฑ์ชั่วโมง</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">ตั้งค่าตัวเลขเกณฑ์ได้โดยตรงในระบบโดยไม่ต้องแก้โค้ด</p>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1">
+                <label class="font-label text-label-md text-light-on-surface">เตรียมความพร้อมขั้นต่ำ (ชม.)</label>
+                <input type="number" value="30" class="rounded border-light-outline-variant font-body text-body-md tabular-nums" />
+              </div>
+              <div class="flex flex-col gap-1">
+                <label class="font-label text-label-md text-light-on-surface">เพดานออนไลน์เตรียมความพร้อม</label>
+                <input type="number" value="15" class="rounded border-light-outline-variant font-body text-body-md tabular-nums" />
+              </div>
+              <div class="flex flex-col gap-1">
+                <label class="font-label text-label-md text-light-on-surface">วิชาการขั้นต่ำ (ชม.)</label>
+                <input type="number" value="12" class="rounded border-light-outline-variant font-body text-body-md tabular-nums" />
+              </div>
+              <div class="flex flex-col gap-1">
+                <label class="font-label text-label-md text-light-on-surface">เพดานออนไลน์ (ITDI/CS | SE/AAI)</label>
+                <input type="text" value="6 ชม. | 9 ชม." class="rounded border-light-outline-variant font-body text-body-md tabular-nums" />
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button type="button" onclick="showToast('บันทึกเกณฑ์ชั่วโมงประจำปีการศึกษา 2569 แล้ว')" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg">บันทึกเกณฑ์ชั่วโมง</button>
+            </div>
+          </article>
+
+          <article class="bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <h2 class="font-title text-title-md text-light-on-surface">ตารางมาตรฐาน Mapping รายวิชา / คอร์ส MOOC</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <th class="px-3 py-2 font-label text-label-md text-light-on-surface-variant">คอร์ส MOOC</th>
+                    <th class="px-3 py-2 font-label text-label-md text-light-on-surface-variant">หมวด / CAT</th>
+                    <th class="px-3 py-2 font-label text-label-md text-light-on-surface-variant">ชั่วโมง</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-surface-container font-body text-body-md">
+                  <tr><td class="px-3 py-2.5">การสื่อสารในองค์กรดิจิทัล (BUU MOOC)</td><td class="px-3 py-2.5">เตรียมความพร้อม</td><td class="px-3 py-2.5 tabular-nums">6 ชม.</td></tr>
+                  <tr><td class="px-3 py-2.5">Python for Data Science (Thai MOOC)</td><td class="px-3 py-2.5">วิชาการ</td><td class="px-3 py-2.5 tabular-nums">6 ชม.</td></tr>
+                  <tr><td class="px-3 py-2.5">Prompt Engineering (BUU MOOC)</td><td class="px-3 py-2.5">เตรียมความพร้อม</td><td class="px-3 py-2.5 tabular-nums">6 ชม.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      `;
+    }
+
+    function renderOfficerExport() {
+      return `
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <article class="bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col justify-between gap-4">
+            <div>
+              <h2 class="font-title text-title-md text-light-on-surface">นำเข้าข้อมูลนิสิตและชั่วโมงกิจกรรมออนไซต์</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant mt-1">Import Excel / CSV จากระบบทะเบียนกลาง (REG) และกิจกรรมคณะ เพื่อรวมยอดออนไลน์ + ออนไซต์อัตโนมัติ</p>
+            </div>
+            <button type="button" onclick="showToast('นำเข้าข้อมูลนิสิต 420 รายชื่อจาก REG สำเร็จ')" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container font-label text-label-lg text-light-on-surface">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload</span>
+              <span>จำลองนำเข้าไฟล์ REG / ออนไซต์ (CSV)</span>
+            </button>
+          </article>
+
+          <article class="bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-title text-title-md text-light-on-surface">ส่งออกข้อมูลเข้าสู่ระบบทะเบียน REG / CAT</h2>
+                <span class="px-2.5 py-0.5 rounded-full ${state.finalSignedOff ? 'bg-success-container text-on-success-container' : 'bg-warning-container text-on-warning-container'} font-label text-label-sm">
+                  ${state.finalSignedOff ? 'ผู้บริหารลงนามแล้ว' : 'รอผู้บริหารลงนามขั้นสุดท้าย'}
+                </span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant mt-1">ส่งออกไฟล์มาตรฐาน Excel / CSV สำหรับชั่วโมงสหกิจศึกษาและผลเทียบโอนหน่วยกิต CAT</p>
+            </div>
+            <button type="button" onclick="showToast('เตรียมไฟล์มาตรฐาน REG_CWIE_2569.csv พร้อมส่งออกเรียบร้อย')" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span>ส่งออกไฟล์ REG &amp; CAT (Excel/CSV)</span>
+            </button>
+          </article>
+        </section>
+      `;
+    }
+
+    // --- REVIEWER VIEWS ---
+    function renderReviewerMapping() {
+      const pendingMapping = state.submissions.filter(s => s.status === 'รอพิจารณาหลักสูตร');
+      return `
+        <section class="bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h2 class="font-title text-title-md text-light-on-surface">พิจารณาอนุมัติ Mapping นอกตารางมาตรฐาน &amp; เทียบโอนหน่วยกิต CAT</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">ตรวจสอบคำอธิบายรายวิชา (Syllabus) และความสอดคล้องของผลลัพธ์การเรียนรู้ (PLO/CLO)</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md tabular-nums">รอพิจารณา ${pendingMapping.length} รายการ</span>
+          </div>
+
+          ${pendingMapping.length ? pendingMapping.map(item => `
+            <div class="p-4 rounded-md border border-light-outline-variant bg-light-surface-container-low flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-mono-md text-light-on-surface">${item.id}</span>
+                  <span class="font-label text-label-md text-light-primary">${item.type}</span>
+                </div>
+                <p class="font-title text-title-md text-light-on-surface">${item.course} (${item.issuer} • ${item.hours} ชม.)</p>
+                <p class="font-body text-body-md text-light-on-surface-variant">ผู้ยื่น: ${item.studentId} ${item.studentName} • แนบ Syllabus ครบถ้วน • เสนอเทียบโอนเข้าหมวดวิชาเลือกเฉพาะทาง</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="reviewerDecision('${item.id}', 'อนุมัติแล้ว')" class="px-4 py-2 rounded bg-success text-on-success font-label text-label-md">อนุมัติ Mapping / CAT</button>
+                <button type="button" onclick="reviewerDecision('${item.id}', 'ตีกลับแก้ไข')" class="px-4 py-2 rounded bg-light-error text-light-on-error font-label text-label-md">ไม่อนุมัติ</button>
+              </div>
+            </div>
+          `).join('') : `<p class="font-body text-body-md text-light-on-surface-variant py-6 text-center">ไม่มีคำขอรออนุมัติ Mapping นอกมาตรฐานในขณะนี้</p>`}
+        </section>
+      `;
+    }
+
+    function renderReviewerAppeals() {
+      return `
+        <section class="bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+          <h2 class="font-title text-title-md text-light-on-surface">พิจารณาคำร้องขอทบทวนหรือแก้ไขผลหลังปิดรอบ</h2>
+          <div class="p-4 rounded-md border border-light-outline-variant bg-light-surface-container-low flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <span class="font-mono text-mono-md text-light-on-surface">APPEAL-2569-004 • 67160214 นาย ณัฐวุฒิ ใจดี (SE)</span>
+              <p class="font-body text-body-md text-light-on-surface">ขอทบทวนชั่วโมงกิจกรรมออนไซต์ตกหล่น (แนบใบลงเวลาจากอาจารย์ที่ปรึกษา +3 ชม.)</p>
+              <span class="font-label text-label-sm text-light-on-surface-variant">ทุกการปลดล็อก/แก้ไขจะถูกบันทึกประวัติก่อน-หลังลงใน Audit Log</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="showToast('อนุมัติปลดล็อกและปรับปรุงชั่วโมงลง Audit Log เรียบร้อย')" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md">อนุมัติแก้ไขผล</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderReviewerProgress() {
+      return `
+        <section class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden">
+          <div class="px-6 py-4 border-b border-light-outline-variant flex items-center justify-between gap-4">
+            <h2 class="font-title text-title-md text-light-on-surface">ติดตามความก้าวหน้านิสิตสาขา CS และคัดกรองกลุ่มเสี่ยง</h2>
+            <span class="px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md">กลุ่มเสี่ยงชั่วโมงไม่ครบ 18 คน</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">รหัสนิสิต</th>
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">ชื่อ-สกุล</th>
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">เตรียมความพร้อม (≥30)</th>
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">วิชาการ (≥12)</th>
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">สถานะความพร้อม</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-surface-container font-body text-body-md">
+                <tr>
+                  <td class="px-4 py-3 font-mono text-mono-md tabular-nums">67160072</td>
+                  <td class="px-4 py-3">นาย ปภังกร ปิจจวงค์</td>
+                  <td class="px-4 py-3 tabular-nums">24 / 30 ชม.</td>
+                  <td class="px-4 py-3 tabular-nums">9 / 12 ชม.</td>
+                  <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">ต้องติดตาม (ขาด 9 ชม.)</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono text-mono-md tabular-nums">67160095</td>
+                  <td class="px-4 py-3">น.ส. ธนพร วัฒนากูล</td>
+                  <td class="px-4 py-3 tabular-nums">32 / 30 ชม.</td>
+                  <td class="px-4 py-3 tabular-nums">14 / 12 ชม.</td>
+                  <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">ครบเกณฑ์พร้อมออกสหกิจ</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    // --- EXECUTIVE VIEWS ---
+    function renderExecutiveDashboard() {
+      return `
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <article class="bg-light-surface border border-light-outline-variant rounded-md p-5 flex flex-col gap-1">
+            <span class="font-label text-label-md text-light-on-surface-variant">นิสิตครบเกณฑ์สหกิจทั้งหมด</span>
+            <span class="font-headline text-display-md text-light-primary tabular-nums">78.4%</span>
+            <span class="font-body text-body-md text-success">329 / 420 คน (เพิ่มขึ้น 12% จากรอบก่อน)</span>
+          </article>
+          <article class="bg-light-surface border border-light-outline-variant rounded-md p-5 flex flex-col gap-1">
+            <span class="font-label text-label-md text-light-on-surface-variant">เกียรติบัตรผ่านการรับรอง</span>
+            <span class="font-headline text-display-md text-light-on-surface tabular-nums">1,482</span>
+            <span class="font-body text-body-md text-light-on-surface-variant">BUU MOOC 64% • Thai MOOC 28%</span>
+          </article>
+          <article class="bg-light-surface border border-light-outline-variant rounded-md p-5 flex flex-col gap-1">
+            <span class="font-label text-label-md text-light-on-surface-variant">คำขอเทียบโอน CAT อนุมัติ</span>
+            <span class="font-headline text-display-md text-light-on-surface tabular-nums">46</span>
+            <span class="font-body text-body-md text-light-on-surface-variant">รอคณะกรรมการพิจารณา 5 คำขอ</span>
+          </article>
+          <article class="bg-light-surface border border-light-outline-variant rounded-md p-5 flex flex-col gap-1">
+            <span class="font-label text-label-md text-light-on-surface-variant">เอกสารต้องสงสัย / ตีกลับ</span>
+            <span class="font-headline text-display-md text-light-error tabular-nums">3.2%</span>
+            <span class="font-body text-body-md text-light-on-surface-variant">48 ฉบับ (QR หมดอายุ / ชื่อไม่ตรง)</span>
+          </article>
+        </section>
+
+        <section class="bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+          <h2 class="font-title text-title-md text-light-on-surface">สัดส่วนนิสิตครบเกณฑ์แยกตามสาขาวิชา (ใช้ประกอบการจัดอบรมออนไซต์เสริม)</h2>
+          <div class="flex flex-col gap-4">
+            ${[
+              { name: 'วิทยาการคอมพิวเตอร์ (CS)', pct: 82, count: '115/140 คน' },
+              { name: 'เทคโนโลยีสารสนเทศเพื่ออุตสาหกรรมดิจิทัล (ITDI)', pct: 74, count: '89/120 คน' },
+              { name: 'วิศวกรรมซอฟต์แวร์ (SE)', pct: 85, count: '85/100 คน' },
+              { name: 'ปัญญาประดิษฐ์ประยุกต์ (AAI)', pct: 67, count: '40/60 คน' }
+            ].map(m => `
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between font-body text-body-md">
+                  <span class="font-medium text-light-on-surface">${m.name}</span>
+                  <span class="tabular-nums text-light-on-surface-variant">${m.count} (${m.pct}%)</span>
+                </div>
+                <div class="w-full bg-light-surface-container rounded-full h-2.5 overflow-hidden">
+                  <div class="bg-light-primary h-2.5 rounded-full" style="width: ${m.pct}%"></div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderExecutiveSignoff() {
+      return `
+        <section class="bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col gap-5">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <h2 class="font-title text-title-lg text-light-on-surface">อนุมัติรับรองผลขั้นสุดท้ายก่อนปิดรอบ (Final Executive Sign-off)</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant mt-1">การอนุมัติขั้นสุดท้ายถือเป็นการรับรองและล็อกข้อมูลเพื่อส่งออกเข้าสู่ระบบทะเบียนกลาง (REG)</p>
+            </div>
+            <span class="px-3 py-1 rounded-full ${state.finalSignedOff ? 'bg-success-container text-on-success-container' : 'bg-warning-container text-on-warning-container'} font-label text-label-md">
+              ${state.finalSignedOff ? 'ลงนามรับรองผลแล้ว' : 'รอการลงนามรับรอง'}
+            </span>
+          </div>
+
+          <div class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant grid grid-cols-1 sm:grid-cols-3 gap-4 font-body text-body-md">
+            <div><span class="text-light-on-surface-variant">รอบการยื่น:</span> <strong>ภาคปลาย ปีการศึกษา 2569</strong></div>
+            <div><span class="text-light-on-surface-variant">นิสิตผ่านเกณฑ์:</span> <strong class="tabular-nums">329 รายชื่อ</strong></div>
+            <div><span class="text-light-on-surface-variant">เทียบโอน CAT:</span> <strong class="tabular-nums">46 รายวิชา</strong></div>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="button" onclick="confirmFinalSignoff()" ${state.finalSignedOff ? 'disabled' : ''} class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 disabled:opacity-50">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified</span>
+              <span>${state.finalSignedOff ? 'ลงนามรับรองและล็อกข้อมูลแล้ว' : 'ลงนามอนุมัติรับรองผลขั้นสุดท้าย & ล็อกข้อมูลส่ง REG'}</span>
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    // --- ADMIN VIEWS ---
+    function renderAdminRbac() {
+      return `
+        <section class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden">
+          <div class="px-6 py-4 border-b border-light-outline-variant flex items-center justify-between gap-4">
+            <div>
+              <h2 class="font-title text-title-md text-light-on-surface">จัดการบัญชีผู้ใช้งานและสิทธิ์ RBAC</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">เชื่อมต่อ BUU SSO • รองรับผู้ใช้ 1 คนมีหลาย Role ได้ (เช่น เป็นทั้งอาจารย์และผู้บริหาร)</p>
+            </div>
+            <button type="button" onclick="showToast('ซิงค์รายชื่อบุคลากรจาก BUU SSO ล่าสุดแล้ว')" class="px-3.5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md">ซิงค์ BUU SSO</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">บัญชีผู้ใช้ (BUU SSO)</th>
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">บทบาทที่ได้รับ (Multi-Role)</th>
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">ขอบเขตสาขา</th>
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">สถานะ</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-surface-container font-body text-body-md">
+                <tr>
+                  <td class="px-4 py-3">รศ.ดร. สุรชัย (surachai@buu.ac.th)</td>
+                  <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">ผู้บริหาร / คณบดี</span> <span class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">อาจารย์ผู้ประสานงาน</span></td>
+                  <td class="px-4 py-3">ทุกสาขา (คณะวิทยาการสารสนเทศ)</td>
+                  <td class="px-4 py-3"><span class="text-success font-label text-label-md">เปิดใช้งาน</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3">น.ส. พิมพ์ชนก (pimchanok@buu.ac.th)</td>
+                  <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">เจ้าหน้าที่สหกิจศึกษา</span></td>
+                  <td class="px-4 py-3">CS, ITDI, SE, AAI</td>
+                  <td class="px-4 py-3"><span class="text-success font-label text-label-md">เปิดใช้งาน</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAdminIssuers() {
+      return `
+        <section class="bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+          <h2 class="font-title text-title-md text-light-on-surface">แหล่งผู้ออก Certificate ที่รับรอง (Trusted Issuer Whitelist)</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${[
+              { name: 'BUU MOOC', url: 'https://mooc.buu.ac.th/verify/*', ocr: 'Template BUU-v3' },
+              { name: 'Thai MOOC', url: 'https://thaimooc.org/verify/*', ocr: 'Template ThaiMOOC-v2' },
+              { name: 'Coursera', url: 'https://coursera.org/verify/*', ocr: 'Template Global-EN' }
+            ].map(i => `
+              <article class="p-4 rounded border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <strong class="font-title text-title-md text-light-on-surface">${i.name}</strong>
+                  <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Whitelist</span>
+                </div>
+                <span class="font-mono text-mono-md text-light-on-surface-variant">${i.url}</span>
+                <span class="font-label text-label-sm text-light-primary">${i.ocr}</span>
+              </article>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAdminAudit() {
+      return `
+        <section class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden">
+          <div class="px-6 py-4 border-b border-light-outline-variant">
+            <h2 class="font-title text-title-md text-light-on-surface">ประวัติการดำเนินงานและการเข้าถึงข้อมูล PDPA (Audit Log)</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">วัน-เวลา</th>
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">ผู้ดำเนินการ</th>
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">เหตุการณ์ (Action)</th>
+                  <th class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">รายละเอียด</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-surface-container font-body text-body-md">
+                <tr><td class="px-4 py-3 tabular-nums">8 ธ.ค. 2569 09:32</td><td class="px-4 py-3">น.ส. พิมพ์ชนก (Officer)</td><td class="px-4 py-3">VERIFY_APPROVE</td><td class="px-4 py-3">อนุมัติ CERT-2569-0138 (+6 ชม. วิชาการ)</td></tr>
+                <tr><td class="px-4 py-3 tabular-nums">8 ธ.ค. 2569 09:15</td><td class="px-4 py-3">นาย ปภังกร ปิจจวงค์ (Student)</td><td class="px-4 py-3">PDPA_CONSENT</td><td class="px-4 py-3">รับทราบ Privacy Notice v2.1 ผ่าน BUU SSO</td></tr>
+                <tr><td class="px-4 py-3 tabular-nums">7 ธ.ค. 2569 16:40</td><td class="px-4 py-3">ผศ.ดร. กิตติพงษ์ (Reviewer)</td><td class="px-4 py-3">UNLOCK_APPEAL</td><td class="px-4 py-3">แก้ไขชั่วโมงออนไซต์ 67160214 (+3 ชม.)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    // --- Interactive Actions ---
+    function triggerOcrSimulation() {
+      state.ocrScanned = true;
+      renderView();
+      showToast('สแกน OCR และตรวจสอบ QR Code กับ BUU MOOC สำเร็จ');
+    }
+
+    function submitNewCert() {
+      const course = document.getElementById('ocr-course')?.value || 'Prompt Engineering & Generative AI';
+      const issuer = document.getElementById('ocr-issuer')?.value || 'BUU MOOC';
+      const hours = Number(document.getElementById('ocr-hours')?.value || 6);
+      const type = document.getElementById('submit-type')?.value || 'สหกิจศึกษา';
+      const newId = 'CERT-2569-0149';
+      state.submissions.unshift({
+        id: newId,
+        studentId: '67160072',
+        studentName: 'นาย ปภังกร ปิจจวงค์',
+        major: 'CS',
+        course,
+        issuer,
+        category: type === 'เทียบโอน CAT' ? 'เทียบโอนรายวิชา (CAT)' : 'เตรียมความพร้อม (ออนไลน์)',
+        type,
+        hours,
+        date: '8 ธ.ค. 2569',
+        qrStatus: 'QR Valid',
+        flag: null,
+        status: 'รอตรวจ',
+        verifyUrl: 'https://mooc.buu.ac.th/verify/BUU-69-90451',
+        reason: ''
+      });
+      state.selectedCertId = newId;
+      state.ocrScanned = false;
+      state.activeTab = 'history';
+      renderAll();
+      showToast(`ยื่นคำขอ ${newId} สำเร็จ (แจ้งเตือนอีเมลนิสิตแล้ว)`);
+    }
+
+    function selectCertForReview(id) {
+      state.selectedCertId = id;
+      renderView();
+    }
+
+    function officerDecision(id, newStatus) {
+      const item = state.submissions.find(s => s.id === id);
+      if (!item) return;
+      const reasonInput = document.getElementById('officer-reason')?.value?.trim() || '';
+      if (newStatus === 'ตีกลับแก้ไข' && !reasonInput) {
+        showToast('กรุณาระบุเหตุผลประกอบการตีกลับเอกสาร');
+        return;
+      }
+      item.status = newStatus;
+      item.reason = reasonInput || (newStatus === 'รอพิจารณาหลักสูตร' ? 'ส่งต่ออาจารย์ผู้ประสานงานพิจารณา' : '');
+      renderView();
+      showToast(`บันทึกผลการพิจารณา ${id}: ${newStatus}`);
+    }
+
+    function reviewerDecision(id, newStatus) {
+      const item = state.submissions.find(s => s.id === id);
+      if (!item) return;
+      item.status = newStatus;
+      item.reason = newStatus === 'อนุมัติแล้ว' ? 'ผ่านความเห็นชอบคณะกรรมการเทียบโอน' : 'เนื้อหาไม่สอดคล้องกับ CLO หลักสูตร';
+      renderView();
+      showToast(`บันทึกมติคณะกรรมการสำหรับ ${id}: ${newStatus}`);
+    }
+
+    function resubmitCert(id) {
+      const item = state.submissions.find(s => s.id === id);
+      if (!item) return;
+      item.status = 'รอตรวจ';
+      item.qrStatus = 'QR Valid';
+      item.flag = null;
+      item.reason = 'อัปโหลดหลักฐาน Verify URL ใหม่เรียบร้อย';
+      renderView();
+      showToast(`ส่งเอกสาร ${id} เข้าคิวตรวจสอบใหม่แล้ว`);
+    }
+
+    function confirmFinalSignoff() {
+      state.finalSignedOff = true;
+      renderView();
+      showToast('ลงนามรับรองผลขั้นสุดท้ายและล็อกข้อมูลส่งออก REG สำเร็จ');
+    }
+
+    function openPdpaModal() {
+      openModal('นโยบายคุ้มครองข้อมูลส่วนบุคคล (PDPA Privacy Notice)', `
+        <p class="font-body text-body-md text-light-on-surface">
+          มหาวิทยาลัยบูรพาจัดเก็บข้อมูลเกียรติบัตร เลขที่เอกสาร และประวัติการเทียบโอนของท่านเพื่อใช้ในการรับรองชั่วโมงสหกิจศึกษาและการเทียบโอนหน่วยกิต (CAT) เท่านั้น โดยมีการบันทึกประวัติการเข้าถึงข้อมูล (Audit Log) ตามมาตรฐาน PDPA
+        </p>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="state.pdpaAccepted = true; closeModal(); renderView(); showToast('บันทึกการรับทราบ PDPA แล้ว');" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md">รับทราบและยินยอม</button>
+        </div>
+      `);
+    }
+
+    function openAppealModal(id) {
+      openModal(`ยื่นคำร้องขอทบทวนผลการพิจารณา (${id})`, `
+        <div class="flex flex-col gap-3">
+          <label class="font-label text-label-md text-light-on-surface">เหตุผลและหลักฐานประกอบเพิ่มเติม</label>
+          <textarea rows="3" placeholder="ระบุเหตุผลที่ขอทบทวนหรือแนบลิงก์เอกสารชี้แจง..." class="rounded border-light-outline-variant font-body text-body-md"></textarea>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded border border-light-outline-variant font-label text-label-md">ยกเลิก</button>
+            <button type="button" onclick="closeModal(); showToast('ส่งคำร้องขอทบทวนสำหรับ ${id} ให้อาจารย์ผู้ประสานงานแล้ว');" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md">ส่งคำร้องขอทบทวน</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function renderAll() {
+      renderRoleSwitcher();
+      renderHeaderAndBanner();
+      renderView();
+    }
+
+    // Init
+    renderAll();
+  </script>
+
+
+</body></html>
