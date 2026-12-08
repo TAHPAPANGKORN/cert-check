@@ -49,13 +49,6 @@
   --color-light-shadow: #000000;
   --color-light-scrim: #000000;
 
-  --font-display: var(--font-noto-sans-thai), sans-serif;
-  --font-headline: var(--font-noto-sans-thai), sans-serif;
-  --font-title: var(--font-noto-sans-thai), sans-serif;
-  --font-label: var(--font-noto-sans-thai), sans-serif;
-  --font-body: var(--font-sarabun), sans-serif;
-  --font-mono: var(--font-source-code-pro), monospace;
-
   --spacing-gutter-xs: 4px;
   --spacing-gutter-sm: 8px;
   --spacing-gutter-md: 16px;
@@ -63,6 +56,16 @@
   --spacing-gutter-xl: 32px;
   --spacing-section: 40px;
   --spacing-page-margin: 24px;
+}
+
+@theme inline {
+  --font-sans: var(--font-sarabun), var(--font-noto-sans-thai), sans-serif;
+  --font-display: var(--font-noto-sans-thai), sans-serif;
+  --font-headline: var(--font-noto-sans-thai), sans-serif;
+  --font-title: var(--font-noto-sans-thai), sans-serif;
+  --font-label: var(--font-noto-sans-thai), sans-serif;
+  --font-body: var(--font-sarabun), sans-serif;
+  --font-mono: var(--font-source-code-pro), monospace;
 }
 
 @layer base {
