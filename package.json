@@ -1,7 +1,23 @@
 {
-  "name": "ai-studio-applet",
+  "name": "buu-cwie-certverify",
   "version": "0.1.0",
   "private": true,
+  "description": "CertVerify · BUU CWIE — Cooperative Education & Certificate Verification System (MOOC & CAT) for the Faculty of Informatics, Burapha University.",
+  "keywords": [
+    "nextjs",
+    "react",
+    "typescript",
+    "tailwindcss",
+    "buu",
+    "cwie",
+    "mooc",
+    "cat",
+    "certificate-verification"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TAHPAPANGKORN/cert-check.git"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
