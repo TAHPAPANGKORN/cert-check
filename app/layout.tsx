@@ -23,18 +23,18 @@ const sourceCodePro = Source_Code_Pro({
 });
 
 export const metadata: Metadata = {
-  title: 'BUU|CWIE CertVerify — ระบบตรวจสอบเกียรติบัตรและเทียบโอนชั่วโมง (MOOC & CAT)',
+  title: 'CertVerify · BUU CWIE',
   description:
     'ระบบบริหารจัดการสหกิจศึกษาและตรวจสอบเกียรติบัตร (MOOC & CAT) คณะวิทยาการสารสนเทศ มหาวิทยาลัยบูรพา',
   openGraph: {
-    title: 'BUU|CWIE CertVerify',
+    title: 'CertVerify · BUU CWIE',
     description:
       'ระบบบริหารจัดการสหกิจศึกษาและตรวจสอบเกียรติบัตร (MOOC & CAT) คณะวิทยาการสารสนเทศ มหาวิทยาลัยบูรพา',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'BUU|CWIE CertVerify',
+    title: 'CertVerify · BUU CWIE',
     description:
       'ระบบบริหารจัดการสหกิจศึกษาและตรวจสอบเกียรติบัตร (MOOC & CAT) คณะวิทยาการสารสนเทศ มหาวิทยาลัยบูรพา',
   },
